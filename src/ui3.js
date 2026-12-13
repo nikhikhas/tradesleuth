@@ -37,7 +37,7 @@ window.dlMaster=dlMaster;
 async function dlLog(){
   if(!S.model)return;
   const ops=S.ops.slice(0,S.ptr);
-  const doc={tool:'Tradesweep',schema_version:1,session_id:S.session,analyst:S.user,exported_at:new Date().toISOString(),
+  const doc={tool:'Tradesleuth',schema_version:1,session_id:S.session,analyst:S.user,exported_at:new Date().toISOString(),
     dataset:{file:S.file,rows:S.rows.length,columns:S.cols,name_column:S.cols[S.nameIdx]},
     settings:{cutoff:S.thr,id_cap:S.idCap,helper_columns:Object.keys(S.helpers).map(c=>({column:S.cols[c],kind:S.helpers[c]}))},
     summary:{distinct_names:S.model.nodes.length,groups_after:S.groups.size,merged_groups:matched().length,analyst_edits:editStats().manual,edits_applied_by_rules:editStats().rules,comments:ops.filter(o=>o.type==='comment').length,confirmed_groups:matched().filter(g=>g.status==='confirmed').length},

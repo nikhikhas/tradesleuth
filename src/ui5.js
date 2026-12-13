@@ -237,7 +237,7 @@ function aiTools(){
 }
 function aiContext(){
   const hc=helperCols(),gs=[...S.groups.values()],merged=gs.filter(G=>G.variants>1),es=typeof editStats==='function'?editStats():{};
-  return `You are the analyst assistant inside Tradesweep, a human-in-the-loop tool that groups company-name spellings in trade data into one company.
+  return `You are the analyst assistant inside Tradesleuth, a human-in-the-loop tool that groups company-name spellings in trade data into one company.
 Sheet: ${S.rows.length} rows, ${S.model.nodes.length} distinct names, ${merged.length} merged groups. Name column: ${S.cols[S.nameIdx]}. Helper columns used as evidence: ${hc.map(h=>h.name+' ('+(h.kind==='id'?'ID, exact match':'text, shared words')+')').join(', ')||'none'}.
 Name-similarity cutoff: ${(+S.thr).toFixed(2)}. Review status counts: ${merged.filter(G=>G.status==='confirmed').length} confirmed, ${merged.filter(G=>G.status==='unsure').length} unsure. User edits so far: ${es.total||0}.
 Reference datasets: ${S.refs&&S.refs.length?S.refs.map(r=>r.name+' ('+r.names.length+' names)').join(', ')+'. '+[...S.groups.values()].filter(G=>G.ref).length+' groups matched a list (shown as verified, named after the list spelling).':'none added.'}
@@ -255,7 +255,7 @@ async function handle(text){
 
 /* ---------- sign-in (front-end only) ---------- */
 S.user=null;
-try{const u=JSON.parse(localStorage.getItem('tradesweep.user')||'null');if(u){$('#uName').value=u.name||'';$('#uMail').value=u.email||''}}catch(e){}
+try{const u=JSON.parse(localStorage.getItem('tradesleuth.user')||'null');if(u){$('#uName').value=u.name||'';$('#uMail').value=u.email||''}}catch(e){}
 function updateUserChip(){
   $('#userChip').hidden=$('#signOut').hidden=!S.user;
   if(S.user)$('#userChip').textContent=S.user.name;
@@ -263,7 +263,7 @@ function updateUserChip(){
 $('#loginForm').onsubmit=e=>{
   e.preventDefault();
   S.user={name:$('#uName').value.trim(),email:$('#uMail').value.trim()};
-  try{localStorage.setItem('tradesweep.user',JSON.stringify(S.user))}catch(x){}
+  try{localStorage.setItem('tradesleuth.user',JSON.stringify(S.user))}catch(x){}
   logEv('sign_in',{user:S.user});updateUserChip();
   S.prevStep=0;go(1);
 };

@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Tradesweep</title>
+<title>Tradesleuth</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -473,7 +473,7 @@ table.t2 tr.ex td{background:var(--head);padding:8px 12px 10px 28px;white-space:
 <style>.vsn{max-width:196px}</style>
 
 <div class="top">
-  <div class="brand">Tradesweep <small>company name matching</small></div>
+  <div class="brand">Tradesleuth <small>company name matching</small></div>
   <ol class="steps" id="steps">
     <li data-s="1"><b>1</b>Upload</li>
     <li data-s="2"><b>2</b>Set up cleaning</li>
@@ -487,7 +487,7 @@ table.t2 tr.ex td{background:var(--head);padding:8px 12px 10px 28px;white-space:
 
 <section class="page on" id="p0">
   <div class="login">
-    <div class="logo">Tradesweep</div>
+    <div class="logo">Tradesleuth</div>
     <h1>Sign in to start reviewing</h1>
     <p class="lead">Your name is saved with every change you make, so the activity log shows who decided what.</p>
     <form id="loginForm">
@@ -1364,7 +1364,7 @@ function colInfo(c){
   const nc=nC(),name=c<nC()?S.cols[c]:S.vnames[c-nc];let desc,fill,use;
   if(c>=nc){const v=c-nc;
     desc=['Cleaned company name used for the whole group','Group number this row belongs to','Y if this row’s name was changed','Notes you added in the review','How many letter edits this row’s name is from the company name it was merged into (0 = identical)'][v];
-    const arr=[S.vCanon,S.vGrp,S.vChg,S.vNote,S.vDist][v];let ne=0;for(let i=0;i<S.rows.length;i++)if(arr[i])ne++;fill=S.rows.length?ne/S.rows.length:0;use='Added by Tradesweep, not used for matching';
+    const arr=[S.vCanon,S.vGrp,S.vChg,S.vNote,S.vDist][v];let ne=0;for(let i=0;i<S.rows.length;i++)if(arr[i])ne++;fill=S.rows.length?ne/S.rows.length:0;use='Added by Tradesleuth, not used for matching';
   }else{
     desc=describeCol(name,c);
     fill=S.fill[c]!==undefined?S.fill[c]:0;
@@ -1869,7 +1869,7 @@ window.dlMaster=dlMaster;
 async function dlLog(){
   if(!S.model)return;
   const ops=S.ops.slice(0,S.ptr);
-  const doc={tool:'Tradesweep',schema_version:1,session_id:S.session,analyst:S.user,exported_at:new Date().toISOString(),
+  const doc={tool:'Tradesleuth',schema_version:1,session_id:S.session,analyst:S.user,exported_at:new Date().toISOString(),
     dataset:{file:S.file,rows:S.rows.length,columns:S.cols,name_column:S.cols[S.nameIdx]},
     settings:{cutoff:S.thr,id_cap:S.idCap,helper_columns:Object.keys(S.helpers).map(c=>({column:S.cols[c],kind:S.helpers[c]}))},
     summary:{distinct_names:S.model.nodes.length,groups_after:S.groups.size,merged_groups:matched().length,analyst_edits:editStats().manual,edits_applied_by_rules:editStats().rules,comments:ops.filter(o=>o.type==='comment').length,confirmed_groups:matched().filter(g=>g.status==='confirmed').length},
@@ -2143,7 +2143,7 @@ function aiTools(){
 }
 function aiContext(){
   const hc=helperCols(),gs=[...S.groups.values()],merged=gs.filter(G=>G.variants>1),es=typeof editStats==='function'?editStats():{};
-  return `You are the analyst assistant inside Tradesweep, a human-in-the-loop tool that groups company-name spellings in trade data into one company.
+  return `You are the analyst assistant inside Tradesleuth, a human-in-the-loop tool that groups company-name spellings in trade data into one company.
 Sheet: ${S.rows.length} rows, ${S.model.nodes.length} distinct names, ${merged.length} merged groups. Name column: ${S.cols[S.nameIdx]}. Helper columns used as evidence: ${hc.map(h=>h.name+' ('+(h.kind==='id'?'ID, exact match':'text, shared words')+')').join(', ')||'none'}.
 Name-similarity cutoff: ${(+S.thr).toFixed(2)}. Review status counts: ${merged.filter(G=>G.status==='confirmed').length} confirmed, ${merged.filter(G=>G.status==='unsure').length} unsure. User edits so far: ${es.total||0}.
 Reference datasets: ${S.refs&&S.refs.length?S.refs.map(r=>r.name+' ('+r.names.length+' names)').join(', ')+'. '+[...S.groups.values()].filter(G=>G.ref).length+' groups matched a list (shown as verified, named after the list spelling).':'none added.'}
@@ -2161,7 +2161,7 @@ async function handle(text){
 
 /* ---------- sign-in (front-end only) ---------- */
 S.user=null;
-try{const u=JSON.parse(localStorage.getItem('tradesweep.user')||'null');if(u){$('#uName').value=u.name||'';$('#uMail').value=u.email||''}}catch(e){}
+try{const u=JSON.parse(localStorage.getItem('tradesleuth.user')||'null');if(u){$('#uName').value=u.name||'';$('#uMail').value=u.email||''}}catch(e){}
 function updateUserChip(){
   $('#userChip').hidden=$('#signOut').hidden=!S.user;
   if(S.user)$('#userChip').textContent=S.user.name;
@@ -2169,7 +2169,7 @@ function updateUserChip(){
 $('#loginForm').onsubmit=e=>{
   e.preventDefault();
   S.user={name:$('#uName').value.trim(),email:$('#uMail').value.trim()};
-  try{localStorage.setItem('tradesweep.user',JSON.stringify(S.user))}catch(x){}
+  try{localStorage.setItem('tradesleuth.user',JSON.stringify(S.user))}catch(x){}
   logEv('sign_in',{user:S.user});updateUserChip();
   S.prevStep=0;go(1);
 };

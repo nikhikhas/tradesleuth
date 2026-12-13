@@ -1,4 +1,4 @@
-# Tradesweep
+# Tradesleuth
 
 Company-name entity resolution with a human in the loop. Upload a CSV/TSV/XLSX (or use the 462-row sample), set up the cleaning, review the matches, export the results.
 

@@ -80,7 +80,7 @@ function colInfo(c){
   const nc=nC(),name=c<nC()?S.cols[c]:S.vnames[c-nc];let desc,fill,use;
   if(c>=nc){const v=c-nc;
     desc=['Cleaned company name used for the whole group','Group number this row belongs to','Y if this row’s name was changed','Notes you added in the review','How many letter edits this row’s name is from the company name it was merged into (0 = identical)'][v];
-    const arr=[S.vCanon,S.vGrp,S.vChg,S.vNote,S.vDist][v];let ne=0;for(let i=0;i<S.rows.length;i++)if(arr[i])ne++;fill=S.rows.length?ne/S.rows.length:0;use='Added by Tradesweep, not used for matching';
+    const arr=[S.vCanon,S.vGrp,S.vChg,S.vNote,S.vDist][v];let ne=0;for(let i=0;i<S.rows.length;i++)if(arr[i])ne++;fill=S.rows.length?ne/S.rows.length:0;use='Added by Tradesleuth, not used for matching';
   }else{
     desc=describeCol(name,c);
     fill=S.fill[c]!==undefined?S.fill[c]:0;
