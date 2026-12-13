@@ -1,0 +1,148 @@
+<div class="top">
+  <div class="brand">Tradesweep <small>company name matching</small></div>
+  <ol class="steps" id="steps">
+    <li data-s="1"><b>1</b>Upload</li>
+    <li data-s="2"><b>2</b>Set up cleaning</li>
+    <li data-s="3"><b>3</b>Review table</li>
+    <li data-s="4"><b>4</b>Results</li>
+  </ol>
+  <div class="spacer"></div>
+  <span class="stat" id="userChip" hidden></span><button class="btn sm" id="signOut" hidden>Sign out</button>
+</div>
+<div class="main">
+
+<section class="page on" id="p0">
+  <div class="login">
+    <div class="logo">Tradesweep</div>
+    <h1>Sign in to start reviewing</h1>
+    <p class="lead">Your name is saved with every change you make, so the activity log shows who decided what.</p>
+    <form id="loginForm">
+      <label>Your name<input id="uName" required autocomplete="name" placeholder="e.g. Priya Sharma"></label>
+      <label>Work email<input id="uMail" type="email" required autocomplete="email" placeholder="you@company.com"></label>
+      <button class="btn pri" type="submit">Continue</button>
+    </form>
+    <p class="note">This screen records who is reviewing. It does not check a password. Connect your own sign-in when you host the app.</p>
+  </div>
+</section>
+
+<section class="page" id="p1">
+  <div class="up">
+    <h1>Match company names that are spelled differently</h1>
+    <p class="lead">Upload a spreadsheet of trade records. The tool groups names that belong to the same company, then lets you review and fix the matches.</p>
+    <div class="drop" id="drop">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+      <div class="big" id="dropTitle">Drop your file here</div>
+      <div class="sub">CSV, TSV or Excel</div>
+      <button class="btn pri" id="pick">Choose a file</button>
+      <input type="file" id="file" hidden>
+    </div>
+    <div class="bar" id="loadbar" hidden><i></i></div>
+    <p class="note" id="loadmsg"></p>
+    <div class="err" id="loaderr"></div>
+    <p class="alt" id="alt">No file handy? <button class="lnk" id="useSample">Try a 462-row sample</button></p>
+    <div class="loaded" id="loaded" hidden>
+      <div class="lh"><span class="ok">&#10003;</span><b id="fileinfo"></b></div>
+      <div class="pv" id="preview"></div>
+    </div>
+  </div>
+  <div class="foot"><div class="spacer"></div><button class="btn pri" id="next1" disabled>Next: set up the cleaning</button></div>
+</section>
+
+<section class="page" id="p2">
+  <div class="hp">
+    <h1>Set up the cleaning</h1>
+    
+    <div class="hcard">
+      <div class="hhead"><span class="num">1</span><div><b>Column to clean up</b></div></div>
+      <select id="nameCol" class="big"></select>
+    </div>
+    <div class="hcard">
+      <div class="hhead"><span class="num">2</span><div><b>Helper columns</b> <span class="note" id="helpCount"></span><div class="note" style="margin-top:2px">Grouped by what they describe. Open a group and switch on the columns that help tell companies apart.</div></div></div>
+      <label class="allid"><input type="checkbox" id="allIds"><span><b>Require all ID columns to agree</b><span class="note">Off: one shared ID is enough to merge two names. On: names merge only when every ID column you switched on matches.</span></span></label>
+      <div id="colGroups"></div>
+    </div>
+    <div class="hcard">
+      <div class="hhead"><span class="num">3</span><div><b>How to clean the names</b><div class="note" style="margin-top:2px">Pick the method used to decide which spellings belong to the same company.</div></div></div>
+      <div id="methods" class="methods"></div>
+      <div class="note" id="methodNote" style="margin-top:8px"></div>
+    </div>
+    <div class="hcard">
+      <div class="hhead"><span class="num">4</span><div><b>Reference datasets</b> <span class="note">(optional)</span><div class="note" style="margin-top:2px">Lists of companies you already trust, such as known shippers or consignees. Names that match a list are merged under the list's spelling and marked as verified.</div></div></div>
+      <div class="refadd">
+        <button class="btn sm" id="refPick" type="button">Upload a file</button><input type="file" id="refFile" multiple hidden>
+        <span class="note">CSV, Excel or PDF. You can also drag a file onto this box.</span>
+        <span class="sep"></span>
+        <input type="url" id="refUrl" placeholder="or paste a link to a CSV, Google Sheet or PDF"><button class="btn sm" id="refLink" type="button">Add link</button>
+      </div>
+      <div class="note" id="refMsg" style="margin-top:6px"></div>
+      <div id="refList"></div>
+      <div class="refmaster" id="refMaster" hidden><div id="refMasterTxt"></div><div class="rm-act"><button type="button" class="btn sm" id="refReview" hidden>Review matches</button><button type="button" class="btn sm" id="refDl">Download master reference dataset (.csv)</button></div>
+        <div class="note rm-thr">Match each name in <b id="refColName">the name column</b> to the master reference dataset if it is at least <select id="refThr"><option value="0.8">80%</option><option value="0.85">85%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option></select> similar. Exact matches always count.</div></div>
+    </div>
+  </div>
+  <div class="foot"><button class="btn" id="back2">Back</button><div class="spacer"></div><span class="stat" id="runmsg"></span><button class="btn pri" id="next2">Match the names</button></div>
+</section>
+
+<section class="page" id="p3">
+  <div class="row" style="justify-content:space-between;align-items:flex-start">
+    <div><h1 style="font-size:18px">Review the groups</h1><p class="note" style="margin:0">Each colored bar marks one company. Click the arrow to see the spellings inside it. Tick spellings to merge, or move them out.</p></div>
+  </div>
+  <div class="tool">
+    <input type="search" id="find" placeholder="Search names, e.g. chicken">
+    <span class="stat" id="findCount"></span>
+    <span class="sep"></span>
+    <label class="stat"><input type="checkbox" id="colorOn" checked> Color by group</label>
+    <button class="btn sm" id="toggleAll">Collapse all</button>
+    <span class="sep"></span>
+    <span class="slider stat">Name edit distance match <input type="range" id="thr" min="70" max="95" value="88"><b id="thrv">88%</b></span><span class="stat" id="mergedCount"></span>
+    <div class="spacer"></div>
+    <button class="btn sm" id="undo" disabled>Undo</button><button class="btn sm" id="redo" disabled>Redo</button>
+    <button class="btn sm" id="clearF">Clear filters / show all</button>
+    <span class="chip2" id="grpChip" hidden><span id="grpTxt"></span><button class="btn sm" id="grpAll">Show all groups</button></span>
+    <span class="stat" id="rowinfo"></span>
+  </div>
+  <div class="selbar" id="selBar" hidden><b id="selTxt"></b><span class="note" id="selHint" style="margin-left:10px"></span><span class="spacer"></span><button class="btn pri sm" id="selMerge">Merge into one group</button><button class="btn sm" id="selOut">Move out to own group</button><button class="btn sm" id="selClear">Clear</button></div>
+  <div class="work">
+    <div class="gridwrap"><div class="scroller" id="scroller"><div class="hdr" id="hdr"></div><div class="body" id="gbody"></div></div></div>
+    <aside class="drawer">
+      <div class="dtabs"><button class="on" data-t="queue">Flagged</button><button data-t="analyst">Analyst</button></div>
+      <div class="dbody" id="t-queue"></div>
+      <div class="dbody" id="t-analyst" hidden></div>
+    </aside>
+  </div>
+  <div class="foot"><button class="btn" id="back3">Back</button><div class="spacer"></div><button class="btn dlm" id="dl3">Download &#9662;</button><button class="btn pri" id="next3">Next</button></div>
+</section>
+
+<section class="page" id="p4" style="overflow:auto">
+  <h1>Results</h1>
+  <p class="lead">A summary of what the matching changed. Go back to the table if anything looks wrong.</p>
+  <div class="kpis" id="kpis"></div>
+  <div id="topWrap">
+  <div class="row" style="margin-top:18px;gap:10px"><h2 style="margin:0">Largest merged companies</h2><span class="note" id="tblNote"></span><span class="spacer"></span><button class="btn sm" id="tblClear" hidden>Show all companies</button></div>
+  <div class="chart" style="overflow:auto"><table class="t2" id="topTbl"></table><div style="margin-top:8px"><button class="btn sm" id="tblMore">Show more</button></div></div>
+  </div>
+  <div class="charts" id="charts"></div>
+
+  <div class="foot"><button class="btn" id="back4">Back to table</button><div class="spacer"></div><button class="btn pri dlm" id="dl4">Download &#9662;</button></div>
+</section>
+
+</div>
+<div id="tip" class="tip" hidden></div>
+
+<div class="modal" id="rnModal" hidden><form class="mbox" id="rnForm"><h2 style="margin:0 0 2px">Company name</h2><div class="note" id="rnSub"></div>
+<input id="rnIn" autocomplete="off" aria-label="Company name"><div class="note" style="margin-top:10px">Or pick one of the spellings</div><div class="chips" id="rnPick"></div>
+<div class="row" style="margin-top:16px"><button type="button" class="btn sm" id="rnAuto">Reset to automatic</button><span class="spacer"></span><button type="button" class="btn" id="rnCancel">Keep current</button><button type="submit" class="btn pri">Save name</button></div></form></div>
+
+<div class="whybox" id="whyBox" hidden><b>Why did you do that? <span class="note">optional</span></b>
+<input id="whyIn" maxlength="200" placeholder="e.g. same address, even though the spelling differs" autocomplete="off">
+<div class="row" style="margin-top:8px"><button type="button" class="lnk" id="whyOff">Don't ask again</button><span class="spacer"></span><button type="button" class="btn sm" id="whySkip">Skip</button><button type="button" class="btn sm pri" id="whySave">Save</button></div></div>
+<div class="rbar" id="mrgModal" hidden role="dialog" aria-labelledby="mrgH"><div class="rb-main"><b id="mrgH">Same company in more than one list?</b>
+<div class="rb-why">Names are compared in the order of your lists. The higher-ranked spelling becomes the master name.</div><div class="rb-count" id="mrgCount"></div>
+<div class="rl" id="mrgList"></div></div>
+<div class="rb-btns"><button type="button" class="btn sm" id="mrgBig">Make bigger</button><button type="button" class="btn sm" id="mrgLater">Not now</button><button type="button" class="btn pri" id="mrgApply">Merge</button></div></div>
+<div class="rbar" id="ruleModal" hidden role="dialog" aria-labelledby="ruleH"><div class="rb-main"><b id="ruleH">We noticed a pattern</b>
+<div id="ruleWhy" class="rb-why"></div><div class="rb-count" id="ruleCount"></div>
+<div class="rl" id="ruleList" hidden></div></div>
+<div class="rb-btns"><button type="button" class="lnk" id="ruleNever">Don't suggest again</button><button type="button" class="btn sm" id="ruleReview">Review list</button><button type="button" class="btn sm" id="ruleLater">Not now</button><button type="button" class="btn pri" id="ruleApply">Yes, apply</button></div></div></div>
+<div class="menu" id="dlMenu" hidden><button data-d="log"><b>Activity log</b><span>Every step you took, plus rules learned (.json)</span></button><button data-d="stats"><b>Stats from the charts</b><span>The numbers shown on this page (.csv)</span></button><button data-d="master"><b>Master reference dataset</b><span>Your reference lists combined into one (.csv)</span></button><button data-d="csv"><b>Resolved data</b><span>Your file with the cleaned names (.csv)</span></button></div>
+
